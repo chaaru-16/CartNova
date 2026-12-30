@@ -135,7 +135,7 @@ function DashboardPage() {
       {/* 10.1 Overview */}
       {tab === 'overview' && (
         <div className="space-y-6">
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
             {[
               ['Total Successful Orders', summary?.totalSuccessfulOrders ?? 0],
               ['Processing Orders', summary?.processingOrders ?? 0],
@@ -209,7 +209,7 @@ function DashboardPage() {
               No orders found.
             </p>
           ) : (
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[680px] text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
                 <tr>
                   <th className="px-4 py-3">Order ID</th>
@@ -341,7 +341,7 @@ function DashboardPage() {
       {tab === 'profile' && profile && (
         <form
           onSubmit={handleSaveProfile}
-          className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+          className="space-y-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6"
         >
           {profileMsg && (
             <div className="rounded-xl bg-emerald-50 px-4 py-2.5 text-sm text-emerald-700">

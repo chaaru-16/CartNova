@@ -23,12 +23,12 @@ function WishlistPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+      <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm sm:p-8">
         <h1 className="text-2xl font-bold text-slate-900">Your Wishlist</h1>
         <p className="mt-2 text-sm text-slate-600">
           Please log in to view and manage your saved wishlist items across sessions.
         </p>
-        <div className="mt-6 flex justify-center gap-3">
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
             to="/login"
             className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500"
@@ -174,7 +174,7 @@ function WishlistPage() {
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center gap-2 border-t border-slate-100 pt-4">
+                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
                   <button
                     type="button"
                     disabled={!canMove || busyId === item._id}

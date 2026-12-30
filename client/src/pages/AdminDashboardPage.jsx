@@ -291,7 +291,7 @@ function AdminDashboardPage() {
             Signed in as {admin.name} ({admin.email})
           </p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3">
           <Link
             to="/"
             className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700"
@@ -345,7 +345,7 @@ function AdminDashboardPage() {
 
       {/* TAB 1: ORDERS & SHIPMENT */}
       {tab === 'orders' && (
-        <section className="overflow-x-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <section className="overflow-x-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-bold text-slate-900">All Orders</h2>
             <button
@@ -356,7 +356,7 @@ function AdminDashboardPage() {
               Refresh
             </button>
           </div>
-          <table className="w-full text-left text-sm">
+          <table className="w-full min-w-[740px] text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
               <tr>
                 <th className="px-3 py-2.5">Order ID</th>
@@ -445,7 +445,7 @@ function AdminDashboardPage() {
 
       {/* TAB 2: PRODUCT & VARIANT MANAGEMENT */}
       {tab === 'products' && (
-        <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <input
@@ -500,7 +500,7 @@ function AdminDashboardPage() {
                         {p.name}{' '}
                         <span className="text-xs text-slate-500">({p.category})</span>
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="break-all text-xs text-slate-500">
                         ID: {p._id} · MRP: ₹{p.basePrice} · Offer: ₹{p.offerPrice} · Total Stock:{' '}
                         {p.totalStock} · Created: {new Date(p.createdAt).toLocaleDateString('en-IN')}
                       </p>
@@ -537,7 +537,7 @@ function AdminDashboardPage() {
                   {(p.variants || []).map((v) => (
                     <div
                       key={v._id}
-                      className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 p-2.5 text-xs"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 p-2.5 text-xs"
                     >
                       <div>
                         <p className="font-semibold text-slate-800">
@@ -574,7 +574,7 @@ function AdminDashboardPage() {
 
       {/* TAB 3: USER MANAGEMENT */}
       {tab === 'users' && (
-        <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
           <div className="flex flex-wrap gap-3">
             <input
               type="search"
@@ -595,7 +595,7 @@ function AdminDashboardPage() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[760px] text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
                 <tr>
                   <th className="px-3 py-2.5">Name</th>
@@ -632,21 +632,23 @@ function AdminDashboardPage() {
                         {u.isActive ? 'Active' : 'Inactive'}
                       </span>
                     </td>
-                    <td className="px-3 py-3 flex gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleViewUser(u._id)}
-                        className="cursor-pointer text-xs font-semibold text-indigo-600 hover:underline"
-                      >
-                        View
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleToggleUser(u._id)}
-                        className="cursor-pointer text-xs font-semibold text-slate-600 hover:underline"
-                      >
-                        {u.isActive ? 'Deactivate' : 'Activate'}
-                      </button>
+                    <td className="px-3 py-3">
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleViewUser(u._id)}
+                          className="cursor-pointer text-xs font-semibold text-indigo-600 hover:underline"
+                        >
+                          View
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleUser(u._id)}
+                          className="cursor-pointer text-xs font-semibold text-slate-600 hover:underline"
+                        >
+                          {u.isActive ? 'Deactivate' : 'Activate'}
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -659,7 +661,7 @@ function AdminDashboardPage() {
       {/* TAB 4: SALES REPORTS */}
       {tab === 'sales' && sales && (
         <div className="space-y-6">
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
             {[
               ['Total Successful Sales', `₹${sales.summary.totalSuccessfulSales.toLocaleString('en-IN')}`],
               ['Total Orders', sales.summary.totalOrders],
@@ -924,7 +926,7 @@ function AdminDashboardPage() {
               }
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <input
                 type="text"
                 required
@@ -987,7 +989,7 @@ function AdminDashboardPage() {
                 </button>
               </div>
               {productForm.variants.map((v, idx) => (
-                <div key={idx} className="grid grid-cols-4 gap-2">
+                <div key={idx} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   <input
                     type="text"
                     placeholder="Colour"

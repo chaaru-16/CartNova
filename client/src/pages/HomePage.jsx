@@ -176,28 +176,28 @@ function HomePage() {
   };
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8 sm:space-y-12">
       {/* Hero Banner */}
-      <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-6 py-12 text-white shadow-lg sm:px-12 sm:py-16">
+      <section className="overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-5 py-9 text-white shadow-lg sm:rounded-3xl sm:px-12 sm:py-16">
         <div className="max-w-2xl">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-5xl">
             Everyday essentials, crafted for modern living.
           </h1>
-          <p className="mt-4 text-base text-slate-300 sm:text-lg">
+          <p className="mt-3 text-sm text-slate-300 sm:mt-4 sm:text-lg">
             Discover curated apparel, footwear, electronics, and accessories with
             colour-wise and size-wise availability.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
             <a
               href="#featured"
-              className="rounded-xl bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400"
+              className="rounded-xl bg-indigo-500 px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-indigo-400"
             >
               Shop Featured
             </a>
             <a
               href="#categories"
-              className="rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+              className="rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/10"
             >
               Browse Categories
             </a>
@@ -225,7 +225,7 @@ function HomePage() {
             </button>
           )}
         </div>
-        <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:mt-5 sm:gap-4 lg:grid-cols-4">
           {CATEGORIES.map((cat) => {
             const isSelected = selectedCategory === cat.name;
             return (
@@ -235,7 +235,7 @@ function HomePage() {
                 onClick={() =>
                   setSelectedCategory(isSelected ? '' : cat.name)
                 }
-                className={`cursor-pointer rounded-2xl border bg-white p-5 text-left shadow-xs transition hover:border-indigo-300 hover:shadow-sm ${
+                className={`cursor-pointer rounded-2xl border bg-white p-4 text-left shadow-xs transition hover:border-indigo-300 hover:shadow-sm sm:p-5 ${
                   isSelected
                     ? 'border-indigo-500 ring-2 ring-indigo-200'
                     : 'border-slate-200'
@@ -334,11 +334,11 @@ function HomePage() {
                     </div>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-100 pt-4">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4">
                     <span className="text-lg font-bold text-slate-900">
                       ₹{item.price.toLocaleString('en-IN')}
                     </span>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => handleToggleWishlist(item)}
@@ -377,7 +377,7 @@ function HomePage() {
           aria-modal="true"
           aria-label={activeProduct.name}
         >
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-4 shadow-xl sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">
@@ -466,11 +466,11 @@ function HomePage() {
               </div>
             </div>
 
-            <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
               <span className="text-xl font-bold text-slate-900">
                 ₹{(activeVariant?.price ?? activeProduct.price).toLocaleString('en-IN')}
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() =>
@@ -504,7 +504,7 @@ function HomePage() {
           aria-modal="true"
           aria-label="Shopping Cart"
         >
-          <div className="flex h-full w-full max-w-sm flex-col bg-white p-6 shadow-xl">
+          <div className="flex h-full w-full max-w-sm flex-col bg-white p-4 shadow-xl sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
               <h3 className="text-lg font-bold text-slate-900">Your Cart</h3>
               <button
@@ -543,14 +543,14 @@ function HomePage() {
                         : 'border-slate-200'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-start gap-3">
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="h-14 w-14 rounded-lg bg-slate-100 object-contain p-1.5"
+                        className="h-14 w-14 shrink-0 rounded-lg bg-slate-100 object-contain p-1.5"
                       />
-                      <div className="flex-1">
-                        <p className="text-sm font-semibold text-slate-900">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-slate-900">
                           {item.name}
                         </p>
                         <p className="text-xs text-slate-500">
@@ -560,17 +560,19 @@ function HomePage() {
                           ₹{(item.price * item.quantity).toLocaleString('en-IN')}
                         </p>
                       </div>
+                    </div>
+                    <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() =>
                             updateQuantity(item.id, item.colour, item.size, -1)
                           }
-                          className="h-6 w-6 cursor-pointer rounded border border-slate-200 text-xs font-bold"
+                          className="h-7 w-7 cursor-pointer rounded border border-slate-200 text-xs font-bold"
                         >
                           -
                         </button>
-                        <span className="w-5 text-center text-xs font-semibold">
+                        <span className="w-6 text-center text-xs font-semibold">
                           {item.quantity}
                         </span>
                         <button
@@ -578,20 +580,20 @@ function HomePage() {
                           onClick={() =>
                             updateQuantity(item.id, item.colour, item.size, 1)
                           }
-                          className="h-6 w-6 cursor-pointer rounded border border-slate-200 text-xs font-bold"
+                          className="h-7 w-7 cursor-pointer rounded border border-slate-200 text-xs font-bold"
                         >
                           +
                         </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            removeFromCart(item.id, item.colour, item.size)
-                          }
-                          className="ml-1 cursor-pointer text-xs text-rose-600 hover:underline"
-                        >
-                          Remove
-                        </button>
                       </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          removeFromCart(item.id, item.colour, item.size)
+                        }
+                        className="cursor-pointer text-xs font-medium text-rose-600 hover:underline"
+                      >
+                        Remove
+                      </button>
                     </div>
                     {item.stockError && (
                       <p className="mt-2 text-xs font-semibold text-rose-600">

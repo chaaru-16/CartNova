@@ -44,8 +44,8 @@ function AdminLoginPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md py-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="mx-auto max-w-md py-4 sm:py-6">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
         <h1 className="text-2xl font-bold text-slate-900">Admin Portal Login</h1>
         <p className="mt-1 text-sm text-slate-500">
           Only active admin accounts can authenticate.

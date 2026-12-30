@@ -25,7 +25,7 @@ function OrderConfirmationPage() {
   const isSuccess = order.paymentStatus === 'Success';
 
   return (
-    <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+    <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm sm:p-8">
       <span
         className={`inline-block rounded-full px-3.5 py-1 text-xs font-semibold ${
           isSuccess
@@ -47,29 +47,29 @@ function OrderConfirmationPage() {
       </p>
 
       <div className="mt-6 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-left text-sm">
-        <div className="flex justify-between">
+        <div className="flex flex-wrap justify-between gap-1">
           <span className="text-slate-500">Order ID</span>
-          <span className="font-semibold text-slate-900">{order.orderNumber}</span>
+          <span className="break-all font-semibold text-slate-900">{order.orderNumber}</span>
         </div>
-        <div className="flex justify-between">
+        <div className="flex flex-wrap justify-between gap-1">
           <span className="text-slate-500">Total Amount</span>
           <span className="font-semibold text-slate-900">
             ₹{Number(order.totalAmount || 0).toLocaleString('en-IN')}
           </span>
         </div>
-        <div className="flex justify-between">
+        <div className="flex flex-wrap justify-between gap-1">
           <span className="text-slate-500">Order Status</span>
           <span className="font-semibold text-slate-900">{order.orderStatus}</span>
         </div>
         {order.invoiceNumber && (
-          <div className="flex justify-between">
+          <div className="flex flex-wrap justify-between gap-1">
             <span className="text-slate-500">Invoice Number</span>
-            <span className="font-semibold text-slate-900">{order.invoiceNumber}</span>
+            <span className="break-all font-semibold text-slate-900">{order.invoiceNumber}</span>
           </div>
         )}
       </div>
 
-      <div className="mt-6 flex flex-wrap justify-center gap-3">
+      <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
         <Link
           to="/dashboard"
           className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500"

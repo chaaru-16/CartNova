@@ -126,8 +126,8 @@ function LoginPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md py-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="mx-auto max-w-md py-4 sm:py-6">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
         <div className="text-center">
           <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-base font-bold text-white">
             C
@@ -265,7 +265,7 @@ function LoginPage() {
               {submitting ? 'Verifying...' : 'Verify & Continue'}
             </button>
 
-            <div className="flex items-center justify-between pt-1 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
               <button
                 type="button"
                 onClick={() => {

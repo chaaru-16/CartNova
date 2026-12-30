@@ -58,7 +58,7 @@ function OrderDetailsPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <span
             className={`rounded-full px-3 py-1 text-xs font-semibold ${
               order.paymentStatus === 'Success'
@@ -88,7 +88,7 @@ function OrderDetailsPage() {
         <h2 className="text-base font-bold text-slate-900">Ordered Products</h2>
         <div className="mt-4 divide-y divide-slate-100">
           {order.items.map((item) => (
-            <div key={item._id} className="flex items-center justify-between gap-4 py-4">
+            <div key={item._id} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
                 <img
                   src={resolveProductImage(item.productImage)}
@@ -196,7 +196,7 @@ function OrderDetailsPage() {
           <h2 className="font-bold text-slate-900">Order Timeline</h2>
           <ul className="mt-3 space-y-2">
             {history.map((h) => (
-              <li key={h._id} className="flex items-center justify-between text-xs text-slate-600">
+              <li key={h._id} className="flex flex-col gap-0.5 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                 <span>
                   <span className="font-semibold text-slate-900">{h.newStatus}</span>
                   {h.note ? ` — ${h.note}` : ''}

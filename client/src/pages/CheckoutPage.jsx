@@ -332,7 +332,7 @@ function CheckoutPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-bold text-slate-900">Checkout</h1>
         <Link to="/" className="text-sm font-semibold text-indigo-600 hover:underline">
           Continue Shopping
@@ -353,7 +353,7 @@ function CheckoutPage() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           {/* Shipping & Customer Details */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
             <h2 className="mb-4 text-lg font-bold text-slate-900">
               Customer & Shipping Address
             </h2>
@@ -361,8 +361,8 @@ function CheckoutPage() {
           </section>
 
           {/* Billing Address */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <div className="flex items-center justify-between">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-bold text-slate-900">Billing Address</h2>
               <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
                 <input
@@ -382,8 +382,8 @@ function CheckoutPage() {
           </section>
 
           {/* Optional GST Details */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <div className="flex items-center justify-between">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-lg font-bold text-slate-900">GST Details (Optional)</h2>
                 <p className="text-xs text-slate-500">
@@ -458,7 +458,7 @@ function CheckoutPage() {
         </div>
 
         {/* Order Summary & Payment Simulation */}
-        <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
           <h2 className="text-lg font-bold text-slate-900">Order Summary</h2>
           <div className="mt-4 divide-y divide-slate-100">
             {items.map((item) => (
