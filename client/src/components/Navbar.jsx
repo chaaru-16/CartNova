@@ -152,7 +152,15 @@ function Navbar() {
         </nav>
 
         {/* Mobile & Tablet Compact Controls */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
+          {!isAuthenticated && (
+            <Link
+              to="/login"
+              className="whitespace-nowrap rounded-lg bg-indigo-600 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-500 sm:px-3.5 sm:text-sm"
+            >
+              Login
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
@@ -233,7 +241,7 @@ function Navbar() {
             >
               Wishlist ({wishlistCount})
             </Link>
-            {isAuthenticated ? (
+            {isAuthenticated && (
               <>
                 <Link
                   to="/dashboard"
@@ -250,14 +258,6 @@ function Navbar() {
                   Logout
                 </button>
               </>
-            ) : (
-              <Link
-                to="/login"
-                onClick={() => setMenuOpen(false)}
-                className="mt-1 rounded-lg bg-indigo-600 px-3 py-2.5 text-center font-semibold text-white hover:bg-indigo-500"
-              >
-                Login
-              </Link>
             )}
           </div>
         </nav>
