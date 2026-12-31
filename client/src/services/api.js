@@ -2,8 +2,15 @@ import axios from 'axios';
 
 const AUTH_TOKEN_KEY = 'cartnova_token';
 
+const rawApiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
+const baseURL = rawApiUrl
+  ? rawApiUrl.endsWith('/api')
+    ? rawApiUrl
+    : `${rawApiUrl}/api`
+  : '/api';
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -22,7 +29,7 @@ export const getApiErrorMessage = (err, fallback) => {
     return err.response.data.message;
   }
   if (!err?.response || err.code === 'ERR_NETWORK' || err.response.status >= 500) {
-    return 'Cannot reach the server. Please make sure the backend is running on port 5000 and try again.';
+    return 'Cannot reach the server. Please check your connection or backend service and try again.';
   }
   return fallback;
 };
