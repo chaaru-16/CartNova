@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
+  getApiErrorMessage,
   requestLoginOtp,
   requestRegisterOtp,
   verifyLoginOtp,
@@ -57,9 +58,6 @@ function LoginPage() {
     setError('');
     setNotice('');
   };
-
-  const getApiErrorMessage = (err, fallback) =>
-    err?.response?.data?.message || fallback;
 
   const handleRequestOtp = async (e) => {
     if (e) e.preventDefault();

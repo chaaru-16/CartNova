@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
+  getApiErrorMessage,
   requestAdminLoginOtpApi,
   setAdminToken,
   verifyAdminLoginOtpApi,
@@ -22,7 +23,7 @@ function AdminLoginPage() {
       await requestAdminLoginOtpApi(email.trim());
       setStep('otp');
     } catch (err) {
-      setError(err?.response?.data?.message || 'Could not send admin OTP.');
+      setError(getApiErrorMessage(err, 'Could not send admin OTP.'));
     } finally {
       setSubmitting(false);
     }
@@ -37,7 +38,7 @@ function AdminLoginPage() {
       setAdminToken(data.token);
       navigate('/admin', { replace: true });
     } catch (err) {
-      setError(err?.response?.data?.message || 'Admin verification failed.');
+      setError(getApiErrorMessage(err, 'Admin verification failed.'));
     } finally {
       setSubmitting(false);
     }

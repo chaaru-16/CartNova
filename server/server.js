@@ -14,6 +14,7 @@ import profileRoutes from './routes/profileRoutes.js';
 import adminManageRoutes from './routes/adminManageRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 import { startAutoDeliveryScheduler } from './services/autoDeliveryService.js';
+import { verifySmtpConnection } from './services/emailService.js';
 
 dotenv.config();
 
@@ -42,6 +43,7 @@ app.use(errorHandler);
 
 const startServer = () => {
   connectDB();
+  verifySmtpConnection();
   startAutoDeliveryScheduler();
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);

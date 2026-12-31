@@ -17,6 +17,16 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+export const getApiErrorMessage = (err, fallback) => {
+  if (err?.response?.data?.message) {
+    return err.response.data.message;
+  }
+  if (!err?.response || err.code === 'ERR_NETWORK' || err.response.status >= 500) {
+    return 'Cannot reach the server. Please make sure the backend is running on port 5000 and try again.';
+  }
+  return fallback;
+};
+
 export const getStoredToken = () => localStorage.getItem(AUTH_TOKEN_KEY);
 export const setStoredToken = (token) => localStorage.setItem(AUTH_TOKEN_KEY, token);
 export const clearStoredToken = () => localStorage.removeItem(AUTH_TOKEN_KEY);

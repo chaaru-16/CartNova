@@ -1,5 +1,5 @@
 import { User } from '../models/index.js';
-import { createOtpRecord, verifyOtpRecord } from '../services/otpService.js';
+import { createOtpRecord, discardOtpRecord, verifyOtpRecord } from '../services/otpService.js';
 import { sendOtpEmail } from '../services/emailService.js';
 import { generateAuthToken, revokeAuthToken } from '../services/tokenService.js';
 
@@ -38,18 +38,23 @@ export const requestRegisterOtp = async (req, res, next) => {
       throw new Error('An account with this email already exists. Please log in.');
     }
 
-    const { otp, expiryMinutes, resendCooldownSeconds } = await createOtpRecord({
+    const { otpId, otp, expiryMinutes, resendCooldownSeconds } = await createOtpRecord({
       identifier: normalizedEmail,
       purpose: 'register',
       metadata: { name: name.trim() },
     });
 
-    await sendOtpEmail({
-      to: normalizedEmail,
-      otp,
-      expiryMinutes,
-      purposeLabel: 'Account Registration',
-    });
+    try {
+      await sendOtpEmail({
+        to: normalizedEmail,
+        otp,
+        expiryMinutes,
+        purposeLabel: 'Account Registration',
+      });
+    } catch (emailError) {
+      await discardOtpRecord(otpId);
+      throw emailError;
+    }
 
     res.status(200).json({
       message: 'Verification OTP sent to your email',
@@ -146,17 +151,22 @@ export const requestLoginOtp = async (req, res, next) => {
       throw new Error('No active customer account found for this email');
     }
 
-    const { otp, expiryMinutes, resendCooldownSeconds } = await createOtpRecord({
+    const { otpId, otp, expiryMinutes, resendCooldownSeconds } = await createOtpRecord({
       identifier: normalizedEmail,
       purpose: 'login',
     });
 
-    await sendOtpEmail({
-      to: normalizedEmail,
-      otp,
-      expiryMinutes,
-      purposeLabel: 'Customer Login',
-    });
+    try {
+      await sendOtpEmail({
+        to: normalizedEmail,
+        otp,
+        expiryMinutes,
+        purposeLabel: 'Customer Login',
+      });
+    } catch (emailError) {
+      await discardOtpRecord(otpId);
+      throw emailError;
+    }
 
     res.status(200).json({
       message: 'Login OTP sent to your email',

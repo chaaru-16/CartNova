@@ -1,5 +1,5 @@
 import { Admin } from '../models/index.js';
-import { createOtpRecord, verifyOtpRecord } from '../services/otpService.js';
+import { createOtpRecord, discardOtpRecord, verifyOtpRecord } from '../services/otpService.js';
 import { sendOtpEmail } from '../services/emailService.js';
 import { generateAuthToken, revokeAuthToken } from '../services/tokenService.js';
 
@@ -32,17 +32,22 @@ export const requestAdminLoginOtp = async (req, res, next) => {
       throw new Error('Admin account not found or inactive');
     }
 
-    const { otp, expiryMinutes } = await createOtpRecord({
+    const { otpId, otp, expiryMinutes } = await createOtpRecord({
       identifier: `admin:${normalizedEmail}`,
       purpose: 'login',
     });
 
-    await sendOtpEmail({
-      to: normalizedEmail,
-      otp,
-      expiryMinutes,
-      purposeLabel: 'Admin Login',
-    });
+    try {
+      await sendOtpEmail({
+        to: normalizedEmail,
+        otp,
+        expiryMinutes,
+        purposeLabel: 'Admin Login',
+      });
+    } catch (emailError) {
+      await discardOtpRecord(otpId);
+      throw emailError;
+    }
 
     res.status(200).json({
       message: 'Admin login OTP sent to your email',

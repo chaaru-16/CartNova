@@ -84,7 +84,7 @@ export const createOtpRecord = async ({
   const otp = generateNumericOtp(otpConfig.length);
   const expiresAt = new Date(now.getTime() + otpConfig.expiryMinutes * 60 * 1000);
 
-  await Otp.create({
+  const otpRecord = await Otp.create({
     identifier: normalizedId,
     channel,
     purpose,
@@ -95,10 +95,19 @@ export const createOtpRecord = async ({
   });
 
   return {
+    otpId: otpRecord._id,
     otp,
     expiryMinutes: otpConfig.expiryMinutes,
     resendCooldownSeconds: otpConfig.resendCooldownSeconds,
   };
+};
+
+/**
+ * Removes an OTP record when delivery (e.g., email send) fails so cooldown is not triggered.
+ */
+export const discardOtpRecord = async (otpId) => {
+  if (!otpId) return;
+  await Otp.deleteOne({ _id: otpId });
 };
 
 /**
